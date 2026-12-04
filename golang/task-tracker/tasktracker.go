@@ -38,6 +38,16 @@ func (t *Tracker) Update(id int, description string) (Task, error) {
 	return t.tasks[i], nil
 }
 
+func (t *Tracker) Delete(id int) (Task, error) {
+	i := t.indexOf(id)
+	if i == -1 {
+		return Task{}, fmt.Errorf("deleting task %d: %w", id, ErrTaskNotFound)
+	}
+	task := t.tasks[i]
+	t.tasks = slices.Delete(t.tasks, i, i+1)
+	return task, nil
+}
+
 func (t *Tracker) indexOf(id int) int {
 	return slices.IndexFunc(t.tasks, func(task Task) bool {
 		return task.ID == id
